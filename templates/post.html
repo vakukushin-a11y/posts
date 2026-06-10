@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}{% if post %}{{ post.title }} — Трикотажный Гуру{% else %}Пост не найден{% endif %}{% endblock %}
+{% block content %}
+<div class="container">
+  <section class="post-single">
+    <a href="/" class="btn btn--small btn--outline" style="margin-bottom: 2rem;">← Назад</a>
+    {% if post %}
+    <article class="post-card post-card--single">
+      <div class="post-card__header">
+        <span class="post-card__tone tone--{{ post.tone }}">{{ post.tone }}</span>
+        <span class="post-card__source">{{ post.source }}</span>
+      </div>
+      <h1 class="post-card__title">{{ post.emoji }} {{ post.title }}</h1>
+      <div class="post-card__body">
+        {{ post.body | replace('\n', '<br>') | safe }}
+      </div>
+      <div class="post-card__footer">
+        <button class="btn btn--primary btn--copy" data-post="{{ post.body }}">📋 Копировать пост</button>
+        {% if post.url %}
+        <a href="{{ post.url }}" target="_blank" class="btn btn--outline">🔗 Перейти к источнику</a>
+        {% endif %}
+      </div>
+    </article>
+    {% else %}
+    <p>Пост не найден</p>
+    {% endif %}
+  </section>
+</div>
+
+<script>
+document.querySelector('.btn--copy')?.addEventListener('click', async () => {
+  const text = document.querySelector('.btn--copy').dataset.post;
+  try {
+    await navigator.clipboard.writeText(text);
+    document.querySelector('.btn--copy').textContent = '✅ Скопировано!';
+    setTimeout(() => { location.reload(); }, 1500);
+  } catch {
+    alert('Не удалось скопировать');
+  }
+});
+</script>
+{% endblock %}

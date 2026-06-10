@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block title %}Трикотажный Гуру — Генератор постов{% endblock %}
+{% block content %}
+<div class="container">
+  <section class="hero">
+    <h1 class="hero__title">Генератор постов о трикотажной моде</h1>
+    <p class="hero__subtitle">Свежие новости индустрии → готовые посты для соцсетей. Один клик — новый пост.</p>
+    <div class="hero__actions">
+      <a href="/refresh" class="btn btn--primary">🔄 Обновить новости</a>
+      <a href="/regenerate" class="btn btn--outline">🎲 Перегенерировать посты</a>
+    </div>
+    {% if refreshed %}
+    <p class="hero__note">✨ Новости обновлены и посты сгенерированы заново!</p>
+    {% endif %}
+    <div class="hero__status">
+      {% if has_api_key %}
+      <span class="status-badge status-badge--on">🧠 GPT-генерация</span>
+      {% else %}
+      <span class="status-badge status-badge--off">📝 Шаблонная генерация</span>
+      {% endif %}
+    </div>
+  </section>
+
+  <section class="posts-grid">
+    {% for post in posts %}
+    <article class="post-card">
+      <div class="post-card__header">
+        <span class="post-card__tone tone--{{ post.tone }}">{{ post.tone }}</span>
+        <span>
+          {% if post.llm_generated %}<span class="post-card__llm-badge" title="Сгенерировано нейросетью">🧠</span>{% endif %}
+          <span class="post-card__source">{{ post.source }}</span>
+        </span>
+      </div>
+      <h2 class="post-card__title">{{ post.emoji }} {{ post.title }}</h2>
+      <div class="post-card__body">
+        {{ post.body | replace('\n', '<br>') | safe }}
+      </div>
+      <div class="post-card__footer">
+        <button class="btn btn--small btn--copy" data-post="{{ post.body }}">📋 Копировать</button>
+        {% if post.url %}
+        <a href="{{ post.url }}" target="_blank" class="btn btn--small btn--link">🔗 Источник</a>
+        {% endif %}
+      </div>
+    </article>
+    {% endfor %}
+  </section>
+</div>
+
+<script>
+document.querySelectorAll('.btn--copy').forEach(btn => {
+  btn.addEventListener('click', async () => {
+    const text = btn.dataset.post;
+    try {
+      await navigator.clipboard.writeText(text);
+      btn.textContent = '✅ Скопировано!';
+      setTimeout(() => { btn.textContent = '📋 Копировать'; }, 2000);
+    } catch {
+      alert('Не удалось скопировать текст');
+    }
+  });
+});
+</script>
+{% endblock %}

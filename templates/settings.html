@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}Настройки API — Трикотажный Гуру{% endblock %}
+{% block content %}
+<div class="container">
+  <section class="about" style="max-width: 560px;">
+    <h1>Настройки API</h1>
+
+    {% if message %}
+    <div class="alert alert--{{ message_type }}">{{ message }}</div>
+    {% endif %}
+
+    <p>Введи API-ключ от <strong>RouterAI</strong>, чтобы посты генерировались через нейросеть.</p>
+    <p style="font-size:0.85rem; color: var(--color-text-muted);">
+      Ключ хранится только в твоей сессии браузера и никуда не передаётся.
+    </p>
+
+    <form method="POST" style="margin-top: 1.5rem;">
+      <label for="api_key" style="display:block; margin-bottom:0.5rem; font-weight:500;">
+        API-ключ RouterAI
+      </label>
+      <input
+        type="password"
+        name="api_key"
+        id="api_key"
+        placeholder="sk-..."
+        style="width:100%; padding:0.75rem 1rem; border:1px solid var(--color-border); border-radius:var(--radius-sm); font-family:var(--font-body); font-size:0.9rem; background:var(--color-surface);"
+      >
+      <div style="display:flex; gap:0.75rem; margin-top:1rem;">
+        <button type="submit" class="btn btn--primary">💾 Сохранить</button>
+        <button type="submit" name="api_key" value="" class="btn btn--outline">🗑️ Удалить ключ</button>
+      </div>
+    </form>
+
+    <div style="margin-top:1.5rem; padding:1rem; background:var(--color-bg); border-radius:var(--radius-sm);">
+      <strong>Статус:</strong>
+      {% if has_key %}
+      <span style="color: var(--color-success);">✅ API-ключ подключён — посты генерируются через RouterAI</span>
+      {% else %}
+      <span style="color: var(--color-text-muted);">⛔ API-ключ не задан — используется шаблонная генерация</span>
+      {% endif %}
+    </div>
+
+    <details style="margin-top:1.5rem;">
+      <summary style="cursor:pointer; font-weight:500;">Как получить ключ RouterAI</summary>
+      <ol style="margin-top:0.75rem; padding-left:1.25rem;">
+        <li>Перейди на <a href="https://routerai.ru/users/sign_up" target="_blank">routerai.ru</a> и зарегистрируйся</li>
+        <li>Создай API-ключ в <a href="https://routerai.ru/settings/keys" target="_blank">настройках</a></li>
+        <li>Пополни баланс (от 100₽ картой или СБП)</li>
+        <li>Скопируй ключ и вставь выше</li>
+      </ol>
+    </details>
+  </section>
+</div>
+{% endblock %}

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Трикотажный Гуру — Генератор постов{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..700&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="header">
+    <div class="container header__inner">
+      <a href="/" class="logo">
+        <span class="logo__icon">🧶</span>
+        <span class="logo__text">Трикотажный Гуру</span>
+      </a>
+      <nav class="nav">
+        <a href="/" class="nav__link">Генератор</a>
+        <a href="/settings" class="nav__link">API</a>
+        <a href="/about" class="nav__link">О проекте</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <p>🧶 Трикотажный Гуру — генератор постов по новостям трикотажной моды</p>
+      <p class="footer__small">Новости собираются с FashionUnited, Who What Wear, Harper's Bazaar и Vogue</p>
+    </div>
+  </footer>
+</body>
+</html>
