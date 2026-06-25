@@ -3,20 +3,32 @@ from httpx import Client as HttpxClient, Timeout as HttpxTimeout
 
 ROUTERAI_BASE_URL = "https://routerai.ru/api/v1"
 DEFAULT_MODEL = "deepseek/deepseek-v4-pro"
+OLLAMA_BASE_URL = "http://127.0.0.1:11434/v1"
+OLLAMA_MODEL = "qwen2.5:7b"
 
 _client = None
 _current_api_key = None
+_use_ollama = False
 
 
 def get_client(api_key=None):
-    global _client, _current_api_key
+    global _client, _current_api_key, _use_ollama
     if api_key is not None and api_key != _current_api_key:
         http_client = HttpxClient(timeout=HttpxTimeout(60.0, connect=15.0))
         _client = OpenAI(api_key=api_key, base_url=ROUTERAI_BASE_URL, http_client=http_client)
         _current_api_key = api_key
+        _use_ollama = False
     elif _client is None:
-        raise ValueError("API key не установлен. Укажите ключ в настройках или через переменную окружения ROUTERAI_API_KEY.")
+        # Fallback to Ollama if no API key
+        http_client = HttpxClient(timeout=HttpxTimeout(90.0, connect=15.0))
+        _client = OpenAI(api_key="ollama", base_url=OLLAMA_BASE_URL, http_client=http_client)
+        _use_ollama = True
+        print("Using local Ollama (qwen2.5:7b)")
     return _client
+
+
+def get_model():
+    return OLLAMA_MODEL if _use_ollama else DEFAULT_MODEL
 
 
 SYSTEM_PROMPT = """Ты — профессиональный копирайтер, специализирующийся на моде и трикотаже. 
@@ -60,7 +72,7 @@ def generate_post(article, tone="informative"):
 
     client = get_client()
     response = client.chat.completions.create(
-        model=DEFAULT_MODEL,
+        model=get_model(),
         messages=[
             {"role": "system", "content": SYSTEM_PROMPT},
             {"role": "user", "content": user_prompt},

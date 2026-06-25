@@ -9,8 +9,10 @@ if api_key:
     os.environ["_LLM_KEY_SET"] = "1"
     print("✓ RouterAI API-key принят (модель: deepseek/deepseek-v4-pro)")
 else:
-    print("ℹ API-ключ не задан. Используется шаблонная генерация.")
-    print("  Укажи ключ: $env:ROUTERAI_API_KEY = \"sk-...\"")
+    from llm_client import get_client
+    get_client(api_key=None)
+    os.environ["_LLM_KEY_SET"] = "1"
+    print("✓ Local Ollama (qwen2.5:7b)")
 
 from app import app
 print("Запуск сервера на http://127.0.0.1:5000")
